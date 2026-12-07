@@ -1,0 +1,85 @@
+% SWOSU student-facing finals schedule, December 7--11, 2026.
+% Build: pdflatex -halt-on-error -interaction=nonstopmode finals.tex (twice for QR).
+% All times Central. Change the schedule data below, not the rendered PDF.
+\documentclass[10pt]{beamer}
+\geometry{paperwidth=11in,paperheight=8.5in}
+\usepackage{tikz}
+\usepackage{qrcode}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamersize{text margin left=0pt,text margin right=0pt}
+\definecolor{navy}{HTML}{172F49}
+\definecolor{ink}{HTML}{233C55}
+\definecolor{muted}{HTML}{50667A}
+\definecolor{office}{HTML}{DFEEE3}
+\definecolor{exam}{HTML}{DFEAF8}
+\definecolor{times}{HTML}{EFF3F6}
+\definecolor{linecol}{HTML}{C7D3DE}
+\newcommand{\Week}{December 7--11, 2026}
+\newcommand{\Office}{STF 320}
+\newcommand{\Contact}{jeremy.evert@swosu.edu}
+\newcommand{\WebURL}{https://jeremy-evert.github.io/swosu-computing/office-hours/}
+% Schedule data. Times are minutes after midnight for arithmetic validation.
+\newcount\officeMinutes
+\officeMinutes=0
+\newcommand{\slot}[3]{\global\advance\officeMinutes by \numexpr #2-#1\relax #3}
+\newcommand{\oh}{\textbf{OFFICE HOURS}}
+\newcommand{\monAM}{\oh\\\slot{630}{660}{10:30--11:00 AM}\\\slot{720}{740}{Noon--12:20 PM}}
+\newcommand{\tueAM}{\oh\\\slot{630}{740}{10:30 AM--12:20 PM}}
+\newcommand{\wedAM}{\oh\\\slot{630}{720}{10:30 AM--noon}\\{\scriptsize Leaves at noon}}
+\newcommand{\thuAM}{\oh\\\slot{630}{720}{10:30 AM--noon}}
+\newcommand{\friAM}{\oh\\\slot{630}{740}{10:30 AM--12:20 PM}}
+\newcommand{\tuePM}{\oh\\\slot{760}{870}{12:40--2:30 PM}}
+\newcommand{\friPM}{\oh\\\slot{780}{820}{1:00--1:40 PM}}
+% Cell macros, coordinate system in PDF points from page upper-left.
+\newcommand{\cell}[6]{\path[fill=#5,draw=linecol,line width=.6pt] (#1,#2) rectangle ++(#3,#4);\node[align=center,text=ink,text width=\dimexpr #3pt-8pt\relax,inner sep=2pt,font=\fontsize{10}{12}\selectfont] at ({#1+#3/2},{#2+#4/2}) {#6};}
+\newcommand{\headcell}[3]{\path[fill=navy,draw=linecol,line width=.6pt] (#1,145) rectangle ++(#2,35);\node[font=\bfseries\fontsize{10}{12}\selectfont,text=white] at ({#1+#2/2},162.5) {#3};}
+\begin{document}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=1pt,y=-1pt]
+\begin{scope}[shift={(current page.north west)}]
+\fill[navy] (0,0) rectangle (792,88);
+\node[anchor=west,text=white,font=\bfseries\fontsize{23}{27}\selectfont] at (32,31) {FALL 2026 \textbar{} FINALS + OFFICE HOURS};
+\node[anchor=west,text=white,font=\fontsize{11}{13}\selectfont] at (32,58) {\Week\enspace\textbullet\enspace Jeremy Evert\enspace\textbullet\enspace Southwestern Oklahoma State University};
+\node[anchor=west,text=ink,font=\bfseries\fontsize{11}{13}\selectfont] at (32,105) {Office: \Office\enspace\textbar{}\enspace \Contact\enspace\textbar{}\enspace 580-774-7050};
+\node[anchor=west,text=muted,font=\fontsize{10}{12}\selectfont] at (32,125) {10 hours of posted office hours. All times Central. Additional meetings by appointment.};
+\headcell{32}{116}{TIME}
+\headcell{148}{122}{MON 7}
+\headcell{270}{122}{TUE 8}
+\headcell{392}{122}{WED 9}
+\headcell{514}{122}{THU 10}
+\headcell{636}{124}{FRI 11}
+% Row 1: protected mornings.
+\cell{32}{180}{116}{45}{times}{8:30--10:30 AM}
+\foreach \x/\w in {148/122,270/122,392/122,514/122,636/124}{\cell{\x}{180}{\w}{45}{white}{Not available}}
+% Row 2: late morning.
+\cell{32}{225}{116}{94}{times}{10:30 AM--12:20 PM}
+\cell{148}{225}{122}{94}{office}{\monAM}
+\cell{270}{225}{122}{94}{office}{\tueAM}
+\cell{392}{225}{122}{94}{office}{\wedAM\\{\scriptsize CS I final online}}
+\cell{514}{225}{122}{94}{office}{\thuAM}
+\cell{636}{225}{124}{94}{office}{\friAM}
+% Row 3: afternoon.
+\cell{32}{319}{116}{81}{times}{12:30--2:30 PM}
+\cell{148}{319}{122}{81}{exam}{\textbf{CS II FINAL}\\12:30--2:20 PM\\STF 259}
+\cell{270}{319}{122}{81}{office}{\tuePM}
+\cell{392}{319}{122}{81}{white}{Department lunch\\{\scriptsize Noon departure}}
+\cell{514}{319}{122}{81}{exam}{\textbf{DISCRETE\\STRUCTURES FINAL}\\12:30--2:20 PM\\STF 259}
+\cell{636}{319}{124}{81}{office}{\friPM}
+% Row 4: later appointments.
+\cell{32}{400}{116}{37}{times}{2:30 PM onward}
+\foreach \x/\w in {148/122,270/122,392/122,514/122,636/124}{\cell{\x}{400}{\w}{37}{white}{By appointment*}}
+\node[anchor=west,text=ink,font=\bfseries\fontsize{11}{13}\selectfont] at (32,457) {ONLINE FINALS};
+\node[anchor=north west,text=ink,text width=580pt,align=left,font=\fontsize{10}{13}\selectfont] at (32,469) {CS I and Computer Architecture: see Canvas for final assessment instructions and deadlines. No in-person exam attendance required for these online finals.};
+\node[anchor=north west,text=muted,text width=580pt,align=left,font=\fontsize{9}{12}\selectfont] at (32,507) {*Contact Jeremy to arrange a meeting; availability is limited after 2:30 PM.\\For course-specific final instructions, consult Canvas.};
+\node[anchor=north west,text=muted,font=\fontsize{9}{11}\selectfont] at (32,541) {\href{\WebURL}{Live availability: jeremy-evert.github.io/swosu-computing/office-hours/}};
+\node[anchor=north east,inner sep=0pt] at (760,451) {\qrcode[height=72pt]{https://jeremy-evert.github.io/swosu-computing/office-hours/}};
+\node[anchor=north east,text=muted,font=\fontsize{8}{10}\selectfont] at (760,528) {Scan for updates};
+\end{scope}
+\end{tikzpicture}
+\ifnum\officeMinutes=600\relax\typeout{OFFICE HOURS VERIFIED: \the\officeMinutes\space minutes}\else\PackageError{finals}{Office hours total \the\officeMinutes\space minutes; expected 600}{Correct the schedule data.}\fi
+\end{frame}
+\end{document}
